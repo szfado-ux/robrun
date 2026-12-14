@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "RobRuncore\\x64\\Debug\\headerfile.h.obj.dt.obj",
+            "outputs": [
+                "RobRuncore\\x64\\Debug\\headerfile.h.obj.dt.module.json",
+                "RobRuncore\\x64\\Debug\\headerfile.h.obj.dt.d.json",
+                "RobRuncore\\x64\\Debug\\RobRuncore.pch"
+            ],
+            "requires": []
+        }
+    ]
+}

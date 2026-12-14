@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../RobRunBridge/RobRunBridge.vcxproj">
+    <Platform Project="x64" />
+    <Deploy />
+  </Project>
+  <Project Path="../RobRunRunnner/RobRunRunnner.vcxproj" Id="aba5ed4d-4859-4cfb-ac3b-4133fc847eb7" />
+  <Project Path="RobRuncore.vcxproj" Id="eb7b896f-5af0-4dd6-922e-3b3cf7b63451" />
+</Solution>

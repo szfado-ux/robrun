@@ -1,0 +1,62 @@
+;
+; RobRunBridge.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = RobRunBridge.cat
+DriverVer   = ; TODO: set DriverVer in stampinf property pages
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+RobRunBridge.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%RobRunBridge.DeviceDesc% = RobRunBridge_Device, Root\RobRunBridge ; TODO: edit hw-id
+
+[RobRunBridge_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+RobRunBridge.sys
+
+;-------------- Service installation
+[RobRunBridge_Device.NT.Services]
+AddService = RobRunBridge,%SPSVCINST_ASSOCSERVICE%, RobRunBridge_Service_Inst
+
+; -------------- RobRunBridge driver install sections
+[RobRunBridge_Service_Inst]
+DisplayName    = %RobRunBridge.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\RobRunBridge.sys
+
+[RobRunBridge_Device.NT.Wdf]
+KmdfService = RobRunBridge, RobRunBridge_wdfsect
+
+[RobRunBridge_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "<Your manufacturer name>" ;TODO: Replace with your manufacturer name
+DiskName = "RobRunBridge Installation Disk"
+RobRunBridge.DeviceDesc = "RobRunBridge Device"
+RobRunBridge.SVCDESC = "RobRunBridge Service"

@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "e:\\robrunbiealcheats\\robruncore\\pch.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "e:\\robrunbiealcheats\\robruncore\\framework.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}

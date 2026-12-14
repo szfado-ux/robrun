@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "RobRuncore\\x64\\Debug\\GameModels.h.obj.dt.obj",
+            "outputs": [
+                "RobRuncore\\x64\\Debug\\GameModels.h.obj.dt.module.json",
+                "RobRuncore\\x64\\Debug\\GameModels.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
